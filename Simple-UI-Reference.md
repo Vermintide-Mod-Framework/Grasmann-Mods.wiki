@@ -96,6 +96,8 @@ _All widgets share these events._
 * middle_top
 * top_right
 
+***
+
 ## Title bar
 
 ### Create title bar ( supports drag and drop movement )
@@ -114,6 +116,8 @@ _Creates a title bar widget for the window and returns the widget instance._
 
 `title.after_drag = function(self) end`
 
+***
+
 ## Close button
 
 ### Create a close button
@@ -124,15 +128,19 @@ _Creates a title bar widget for the window and returns the widget instance._
 
 _Creates a close button for the window and returns the widget instance._
 
+***
+
 ## Label
 
 ### Create a label
 
 > name : string, position : table{widht, height}, size : table{width, height}, anchor : string, text : string
 
-local label = window:create_label(name, position, size, anchor, text)
+`local label = window:create_label(name, position, size, [anchor, text])`
 
 _Creates a label in the window and returns the widget instance._
+
+***
 
 ## Button
 
@@ -143,6 +151,8 @@ _Creates a label in the window and returns the widget instance._
 `local button = window:create_button(name, position, size, [anchor, text, params])`
 
 _Creates a button in the window and returns the widget instance._
+
+***
 
 ## Textbox
 
@@ -157,6 +167,8 @@ _Create a textbox in the window and returns the widget instance._
 ### Textbox Events
 
 `textbox.on_text_changed = function(self) end`
+
+***
 
 ## Checkbox
 
@@ -177,6 +189,8 @@ _Toggles the state of the checkbox._
 ### Checkbox Events
 
 `checkbox.on_value_changed = function(self) end`
+
+***
 
 ## Dropdown
 
