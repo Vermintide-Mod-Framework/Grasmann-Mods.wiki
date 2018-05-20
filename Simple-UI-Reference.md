@@ -1,5 +1,3 @@
-# Simple UI Reference
-
 ## Get SimpleUI mod
 
 `local simple_ui = get_mod("SimpleUI")`
