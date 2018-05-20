@@ -74,15 +74,15 @@ _Returns true if the window currently has the focus._
 
 _All widgets share these events._
 
-`title.on_init = function(self) end`
+`widget.on_init = function(self) end`
 
-`title.on_click = function(self) end`
+`widget.on_click = function(self) end`
 
-`title.on_hover = function(self) end`
+`widget.on_hover = function(self) end`
 
-`title.before_update = function(self) end`
+`widget.before_update = function(self) end`
 
-`title.after_update = function(self) end`
+`widget.after_update = function(self) end`
 
 ## Anchor styles
 
