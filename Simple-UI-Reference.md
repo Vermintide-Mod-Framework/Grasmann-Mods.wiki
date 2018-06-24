@@ -14,6 +14,12 @@
 
 _Creates a new window and returns the window instance._
 
+## Initialize a window
+
+`window:init()`
+
+_Finishes initialization of a new window. Execute after adding all controls._
+
 ## Destroy window
 
 `window:destroy()`
