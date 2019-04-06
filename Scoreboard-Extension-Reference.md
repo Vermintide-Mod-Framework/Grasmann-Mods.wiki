@@ -21,6 +21,7 @@ The purpose of scoreboard extension is to allow mods to add their own custom ent
 ## Dependency and load order?
 There is no need to add this mod as a dependency or care about the load order.
 Just make sure that all mods are loaded before you register your entries.
+
 You can use the VMF event [on_all_mods_loaded](https://vmf-docs.verminti.de/#/events?id=on_all_mods_loaded) for that.
 
 That way you can simply state there is support for the mod.
