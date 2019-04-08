@@ -37,8 +37,10 @@ mod.get_jumps = function(peer_id, local_player_id, stats_id, entry_id)
 	return mod.my_values[peer_id][entry_id]
 end
 local scoreboard_extension = get_mod("scoreboard_extension")
-local created = scoreboard_extension:register_entry("jumpmod_times_jumped", "Times Jumped", "highest", mod.get_jumps)
-scoreboard_extension:set_entry("jumpmod_times_jumped", false)
+if scoreboard_extension then
+	local created = scoreboard_extension:register_entry("jumpmod_times_jumped", "Times Jumped", "highest", mod.get_jumps)
+	scoreboard_extension:set_entry("jumpmod_times_jumped", false)
+end
 ```
 
 ## Dependency and load order?
