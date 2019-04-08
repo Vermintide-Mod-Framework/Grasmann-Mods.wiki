@@ -34,12 +34,20 @@ scoreboard_extension:set_entry(id, enabled)
 ### Example
 ```lua
 mod.get_jumps = function(peer_id, local_player_id, stats_id, entry_id)
-	return mod.my_values[peer_id][entry_id]
+  return mod.my_values[peer_id][entry_id]
 end
-local scoreboard_extension = get_mod("scoreboard_extension")
-if scoreboard_extension then
-	local created = scoreboard_extension:register_entry("jumpmod_times_jumped", "Times Jumped", "highest", mod.get_jumps)
-	-- scoreboard_extension:set_entry("jumpmod_times_jumped", false)
+
+mod.create_scores = function(self)
+  local scoreboard_extension = get_mod("scoreboard_extension")
+  if scoreboard_extension then
+    local created = scoreboard_extension:register_entry(
+      "jumpmod_times_jumped", "Times Jumped", "highest", mod.get_jumps)
+    -- scoreboard_extension:set_entry("jumpmod_times_jumped", false)
+  end
+end
+
+mod.on_all_mods_loaded = function()
+  mod:create_scores()
 end
 ```
 
