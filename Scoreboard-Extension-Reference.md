@@ -2,21 +2,44 @@
 The purpose of scoreboard extension is to allow mods to add their own custom entries into the scoreboard.
 
 ## Get scoreboard extension
-`local scoreboard_extension = get_mod("scoreboard_extension")`
+```lua
+local scoreboard_extension = get_mod("scoreboard_extension")
+```
 
 ## Usage
 ### Register a custom entry
-> id : string (must be unique), text : string, type : string ("highest"/"lowest"/nil), callback : function(player_index)
+> id : string : must be unique among all mods
 
-`local result = scoreboard_extension:register_entry(id, text, type, callback)`
+> text : string : display text for the scoreboard
+
+> type : string : "highest"/"lowest"/nil
+
+> callback : function : function(peer_id, local_player_id, stats_id, entry_id) end
+
+```lua
+local result = scoreboard_extension:register_entry(id, text, type, callback)
+```
 
 > Returns true if the entry was created
 
+### Enable / disable a custom entry
+> id : text : must be unique among all mods
+
+> enabled : boolean : True / False
+
+```lua
+scoreboard_extension:set_entry(id, enabled)
+```
+
 ### Example
-
-`mod.get_jumps = function(player_index) end`
-
-`local created = scoreboard_extension:register_entry("jumpmod_times_jumped", "Times Jumped", "highest", mod.get_jumps)`
+```lua
+mod.get_jumps = function(peer_id, local_player_id, stats_id, entry_id)
+	return mod.my_values[peer_id][entry_id]
+end
+local scoreboard_extension = get_mod("scoreboard_extension")
+local created = scoreboard_extension:register_entry("jumpmod_times_jumped", "Times Jumped", "highest", mod.get_jumps)
+scoreboard_extension:set_entry("jumpmod_times_jumped", false)
+```
 
 ## Dependency and load order?
 There is no need to add this mod as a dependency or care about the load order.
